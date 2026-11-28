@@ -634,7 +634,7 @@ return (<div className="min-h-screen bg-[#F4F1E8] p-4"><div className="max-w-xl 
 const NAV:any=[["famintinana",tr("nav_famintinana")],["mpiompy",tr("nav_mpiompy")],["omby",tr("nav_omby")],["ronono",tr("nav_ronono")],["finances",tr("nav_finances")],["fahasalamana",tr("nav_sante")],["fananahana",tr("nav_repro")],["sakafo",tr("nav_alim")],["ration",lang==="mg"?"🧮 Kajin'ny sakafo":"🧮 Ration"],["fikirana",tr("nav_params")]]
 if(isAdmin) NAV.push(["kaonty",tr("nav_comptes")])
 NAV.push(["fandoavam-bola",tr("nav_paiement")])
-const mpiompyFiltres=db.producteurs.filter((x:any)=>`${x.nom} ${x.village} ${x.code}`.toLowerCase().includes(search.toLowerCase()))
+const mpiompyFiltres=producteursVisibles.filter((x:any)=>`${x.nom} ${x.village} ${x.code}`.toLowerCase().includes(search.toLowerCase()))
 const ombyFiltres=vachesVisibles.filter((v:any)=>`${v.nom} ${v.code} ${nomEleveur(v.producteurId)}`.toLowerCase().includes(search.toLowerCase()))
 const paiementsAttente=db.paiements.filter((x:any)=>x.statut==="Miandry")
 
