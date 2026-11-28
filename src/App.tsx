@@ -491,7 +491,7 @@ const actesAujourdhui=actesAFaire.filter((a:any)=>(a.datePrevue||a.date)===today
 const actes7j=actesAFaire.filter((a:any)=>(a.datePrevue||a.date)<=addDays(today(),7))
 const alimentsAlerte=db.aliments.filter((a:any)=>Number(a.stock||0)<=Number(a.minimum||0))
 const producteurOptions=[{value:"TOUS",label:"DAHOLO (Admin ONILAIT)"},...db.producteurs.map((x:any)=>({value:x.id,label:`${x.code} - ${x.nom} (${x.village})`}))]
-const vacheOptions=db.vaches.map((v:any)=>({value:v.id,label:`${v.code} - ${v.nom} [${codeEleveur(v.producteurId)} ${nomEleveur(v.producteurId)}]`}))
+const vacheOptions=vachesVisibles.map((v:any)=>({value:v.id,label:`${v.code} - ${v.nom} [${codeEleveur(v.producteurId)} ${nomEleveur(v.producteurId)}]`}))
 const eleveurOptions=db.producteurs.map((x:any)=>({value:x.id,label:`${x.code} - ${x.nom} (${x.village})`}))
 
 // ---------- FANDRAKETANA ----------
